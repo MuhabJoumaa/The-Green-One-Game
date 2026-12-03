@@ -29,11 +29,11 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `account` (
-  `email` varchar(70) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `pwd` varchar(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `email` varchar(254) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `pwd` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `thekey` int(11) DEFAULT NULL,
   `photo` longblob,
-  `ip` varchar(15) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ip` varchar(45) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `msg` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `voice` longblob,
   `lastSeen` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
@@ -78,8 +78,8 @@ INSERT INTO `account` (`email`, `pwd`, `thekey`, `photo`, `ip`, `msg`, `voice`, 
 --
 
 CREATE TABLE `blocking` (
-  `user` varchar(70) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `usertoblock` varchar(70) COLLATE utf8mb4_unicode_ci NOT NULL
+  `user` varchar(254) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usertoblock` varchar(254) COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -106,7 +106,10 @@ ALTER TABLE `blocking`
 -- Constraints for table `blocking`
 --
 ALTER TABLE `blocking`
-  ADD CONSTRAINT `blocking_ibfk_1` FOREIGN KEY (`user`) REFERENCES `account` (`email`);
+  ADD CONSTRAINT `blocking_ibfk_1` FOREIGN KEY (`user`) REFERENCES `account` (`email`) ON DELETE CASCADE;
+
+ALTER TABLE `blocking`
+  ADD CONSTRAINT `blocking_ibfk_2` FOREIGN KEY (`usertoblock`) REFERENCES `account` (`email`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
