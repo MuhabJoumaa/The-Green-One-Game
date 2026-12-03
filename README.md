@@ -28,7 +28,7 @@ The game is built using:
 ![jQuery](https://img.shields.io/badge/jQuery-blue?logo=jquery&logoColor=white)
  (for the game's website)
 - ![Blender](https://img.shields.io/badge/Blender-%23F5792A.svg?style=for-the-badge&logo=blender&logoColor=white) (for the 3D assets)
-- <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/matlab/matlab-original.svg" width=40 height=40 /> **MATLAB** (for the calculations before the programming phase)
+- ![MATLAB](./badges/matlab.svg) (for the calculations before the programming phase)
 - ![CorelDRAW](https://img.shields.io/badge/CorelDRAW-%2300A95C.svg?style=for-the-badge&logo=coreldraw&logoColor=white) (for the game's logo)
 
 ## Key Features
