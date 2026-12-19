@@ -2,6 +2,7 @@
 
 A computer game project called **The Green One** featuring a social network with various features and its own website.
 ![Architecture](/architecture_and_diagrams/architecture.png)
+![Class Diagram](/architecture_and_diagrams/The_Green_One_game_class_diagram.png)
 
 ## Overview
 
